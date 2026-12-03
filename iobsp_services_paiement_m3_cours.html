@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours — Établissements de paiement et de monnaie électronique</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+td:first-child{white-space:normal}td p,th p{margin:0}ul{padding-left:22px}li{margin:4px 0}</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP Niveau 2 · Bloc 2<span>/</span>Journée 2 — Services de paiement<span>/</span>Module 3</div><h1>Les établissements de paiement et de monnaie électronique</h1><p class="sous">Programme officiel — module B.3 · Durée estimée : 1 h · Journée 2 — Services de paiement</p></div></header>
+<main class="wrap">
+
+<div class="enc ok"><span class="t">OBJECTIFS DE LA SÉQUENCE</span><p>1. Décrire le statut d'établissement de paiement : agrément, fonds propres, protection des fonds.</p><p>2. Définir la monnaie électronique et le statut d'établissement de monnaie électronique.</p><p>3. Distinguer l'agent de services de paiement de l'IOBSP — et ne jamais les confondre.</p><p>4. Identifier les exemptions du réseau limité et de l'appareil de télécommunication.</p></div>
+<h2><span class="num">1</span>L'établissement de paiement</h2>
+<p>Créé par la DSP1 et transposé en droit français en 2009, l'établissement de paiement est né d'une idée simple : les paiements n'ont pas besoin d'une banque. Une entreprise peut fournir des services de paiement sans recevoir de fonds remboursables du public, donc sans porter le risque de transformation qui justifie le monopole bancaire. En contrepartie, son périmètre est étroit.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Condition</strong></th>
+<th><strong>Contenu</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agrément</td>
+<td>Délivré par l'ACPR, après examen du programme d'activité, de l'organisation, du dispositif de contrôle interne et de LCB-FT, et de l'honorabilité et de la compétence des dirigeants.</td>
+</tr>
+<tr>
+<td>Capital minimum</td>
+<td>Il varie selon les services fournis : le montant exigé pour la seule transmission de fonds est très inférieur à celui exigé pour l'ensemble des services.</td>
+</tr>
+<tr>
+<td>Fonds propres</td>
+<td>L'établissement doit disposer en permanence de fonds propres proportionnés à son volume d'activité, calculés selon l'une des méthodes réglementaires.</td>
+</tr>
+<tr>
+<td>Protection des fonds</td>
+<td>Les fonds reçus des utilisateurs doivent être protégés : soit cantonnés sur un compte distinct auprès d'un établissement de crédit ou investis en actifs sûrs, soit couverts par une garantie d'un établissement de crédit ou d'une entreprise d'assurance.</td>
+</tr>
+<tr>
+<td>Passeport européen</td>
+<td>L'agrément vaut pour toute l'Union : l'établissement peut exercer dans un autre État membre en libre prestation de services ou en libre établissement, après notification.</td>
+</tr>
+</tbody>
+</table>
+<div class="enc"><span class="t">À RETENIR</span><h3>Le cantonnement — la protection qui n'est pas la garantie des dépôts</h3><p>Les fonds d'un compte de paiement ne sont pas des dépôts : ils ne relèvent pas de la garantie des dépôts dans les mêmes conditions qu'un compte bancaire. Ils sont protégés par le cantonnement — l'établissement les isole de son propre patrimoine, si bien que ses créanciers ne peuvent pas les saisir en cas de défaillance. La protection est réelle, mais elle est de nature différente. Le client l'ignore presque toujours : votre devoir d'information s'exerce exactement là.</p></div>
+<p>Le périmètre est borné : l'établissement de paiement ne peut pas recevoir de fonds remboursables du public — les fonds détenus le sont exclusivement en vue de l'exécution d'opérations de paiement — et il ne peut octroyer de crédit que de manière accessoire, à l'occasion de l'exécution d'une opération de paiement, sur une durée courte, et sans utiliser les fonds reçus des utilisateurs.</p>
+<h2><span class="num">2</span>L'agent de services de paiement</h2>
+<p>Un établissement de paiement peut recourir à des agents pour distribuer ses services. L'agent agit au nom et pour le compte de l'établissement, sous sa responsabilité pleine et entière. Il est enregistré par l'ACPR, au registre REGAFI, à la demande de l'établissement mandant, qui doit vérifier son honorabilité et sa compétence. Il ne figure pas au registre de l'ORIAS, qui est celui des IOBSP.</p>
+<div class="enc al"><span class="t">POINT DE VIGILANCE</span><h3>Agent ≠ IOBSP — la confusion à ne jamais commettre</h3><p>Les deux sont mandatés, les deux distribuent des services de paiement, et l'on croit souvent qu'ils figurent au même registre : c'est faux, l'IOBSP est immatriculé à l'ORIAS, l'agent est enregistré par l'ACPR (REGAFI). Ce sont deux statuts distincts. L'agent de services de paiement FOURNIT le service au nom de l'établissement : il agit en son nom, sous sa responsabilité, et l'établissement répond de lui. L'IOBSP en services de paiement PRÉSENTE le service : il met en relation, il n'exécute pas, et il répond de ses propres manquements. L'agent est le prolongement de l'établissement ; l'IOBSP est un intermédiaire autonome. En pratique, lisez le contrat : agit-il au nom de l'établissement, ou en son nom propre ?</p></div>
+<h2><span class="num">3</span>La monnaie électronique</h2>
+<p>La monnaie électronique est une valeur monétaire stockée sous forme électronique, y compris magnétique, représentant une créance sur l'émetteur, émise contre la remise de fonds aux fins d'opérations de paiement, et acceptée par une personne autre que l'émetteur. Quatre éléments, cumulatifs.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Élément</strong></th>
+<th><strong>Ce qu'il implique</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Une valeur stockée électroniquement</td>
+<td>Sur une carte prépayée, un serveur, un portefeuille électronique.</td>
+</tr>
+<tr>
+<td>Une créance sur l'émetteur</td>
+<td>Le détenteur peut en exiger le remboursement — c'est ce qui la distingue d'un simple avoir commercial.</td>
+</tr>
+<tr>
+<td>Émise contre remise de fonds</td>
+<td>Il y a d'abord versement : la monnaie électronique n'est pas créée ex nihilo. Elle ne peut pas être émise à un montant supérieur aux fonds reçus.</td>
+</tr>
+<tr>
+<td>Acceptée par un tiers</td>
+<td>Si elle n'est acceptée que par l'émetteur lui-même, ce n'est pas de la monnaie électronique — c'est la logique de l'exemption du réseau limité.</td>
+</tr>
+</tbody>
+</table>
+<p>L'établissement de monnaie électronique est agréé par l'ACPR. Deux obligations méritent d'être retenues. D'abord, l'émission se fait à la valeur nominale : pas de prime, pas de décote. Ensuite, le remboursement est un droit — le détenteur peut exiger, à tout moment, le remboursement à la valeur nominale de la monnaie électronique qu'il détient, et ce droit ne peut être ni supprimé ni entravé par des frais disproportionnés.</p>
+<h2>Trois objets que tout le monde confond</h2>
+<p>La monnaie électronique est régulièrement confondue avec deux autres objets. Le tableau suivant est le meilleur outil de clarification de cette séquence : la bonne question est toujours « sur qui ai-je une créance ? ».</p>
+<table>
+
+<thead>
+<tr>
+<th></th>
+<th><strong>Monnaie électronique</strong></th>
+<th><strong>Euro numérique (projet)</strong></th>
+<th><strong>Crypto-actif</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Créance sur qui ?</strong></td>
+<td>Sur un émetteur privé, agréé et contrôlé par l'ACPR.</td>
+<td>Sur la banque centrale — comme un billet.</td>
+<td>Sur personne. C'est ce qui change tout.</td>
+</tr>
+<tr>
+<td><strong>Adossement</strong></td>
+<td>Euro pour euro, aux fonds réellement reçus.</td>
+<td>Monnaie publique : c'est de l'euro.</td>
+<td>Aucun, sauf pour les jetons dits « stables », adossés selon des modalités propres.</td>
+</tr>
+<tr>
+<td><strong>Valeur</strong></td>
+<td>Nominale, garantie.</td>
+<td>Nominale : un euro numérique vaut un euro.</td>
+<td>Fluctuante, sans garantie.</td>
+</tr>
+<tr>
+<td><strong>Remboursement</strong></td>
+<td>À tout moment, à la valeur nominale.</td>
+<td>Sans objet : c'est de la monnaie.</td>
+<td>Aucun droit au remboursement.</td>
+</tr>
+<tr>
+<td><strong>Statut juridique</strong></td>
+<td>En vigueur — directive monnaie électronique, articles L. 315-1 et s. CMF.</td>
+<td>N'existe pas encore. Aucune décision d'émission.</td>
+<td>Règlement MiCA — régime distinct, hors programme.</td>
+</tr>
+</tbody>
+</table>
+<div class="enc al"><span class="t">POINT DE VIGILANCE</span><h3>Le réflexe : « sur qui ai-je une créance ? »</h3><p>Sur un établissement privé agréé → monnaie électronique. Sur la banque centrale → monnaie publique, billet aujourd'hui, euro numérique peut-être demain. Sur personne → crypto-actif. Cette seule question dissipe la quasi-totalité des confusions — y compris chez des professionnels. Et elle explique pourquoi un client qui vous dit « l'euro numérique, c'est le bitcoin de la BCE » se trompe du tout au tout : le bitcoin n'est une créance sur personne, l'euro numérique serait une créance sur l'institution la plus solide de la zone euro.</p></div>
+<h2><span class="num">4</span>Les exemptions d'agrément</h2>
+<p>Deux exemptions délimitent le périmètre, et elles sont d'interprétation stricte.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Exemption</strong></th>
+<th><strong>Ce qu'elle couvre</strong></th>
+<th><strong>Sa limite</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Le réseau limité</strong></td>
+<td>Les instruments utilisables pour l'acquisition de biens ou de services dans les locaux de l'émetteur, ou dans un réseau limité de personnes acceptantes, ou pour un éventail limité de biens ou de services. Exemples : la carte cadeau d'une enseigne, le titre-restaurant, le badge d'un réseau de transport.</td>
+<td>L'exemption tombe dès que le réseau s'élargit ou que l'éventail se diversifie. Elle est déclarative auprès de l'ACPR au-delà d'un certain volume. La DSP3 en précisera les conditions, l'interprétation ayant beaucoup varié d'un État à l'autre.</td>
+</tr>
+<tr>
+<td><strong>L'appareil de télécommunication</strong></td>
+<td>Les opérations de paiement fournies par un opérateur de télécommunication, en complément de ses services, pour l'achat de contenus numériques ou de services vocaux, ou dans le cadre d'une activité caritative ou d'un ticket électronique.</td>
+<td>Elle est plafonnée par opération et par mois et par abonné, et suppose une déclaration à l'ACPR.</td>
+</tr>
+</tbody>
+</table>
+<h2><span class="num">5</span>Ce que la DSP3 changera</h2>
+<p>Le point le plus structurant du paquet DSP3 / PSR pour cette séquence est la disparition d'un statut. La directive monnaie électronique sera abrogée, et les établissements de monnaie électronique deviendront une sous-catégorie d'établissements de paiement — ce qui suppose, pour les acteurs existants, un nouvel agrément. L'objectif est de mettre fin à une frontière devenue artificielle : dans les faits, les deux statuts convergeaient déjà.</p>
+<div class="enc"><span class="t">À RETENIR</span><h3>Formulation prudente</h3><p>« Aujourd'hui, deux statuts coexistent : établissement de paiement et établissement de monnaie électronique. La DSP3, dont l'application n'est pas attendue avant 2028, les fusionnera : les établissements de monnaie électronique deviendront une sous-catégorie d'établissements de paiement et devront solliciter un nouvel agrément. » On s'arrête là : le texte n'est pas publié.</p></div>
+<h2>L'essentiel de la séquence</h2>
+<ol type="1">
+<li><p>L'établissement de paiement est agréé par l'ACPR ; il ne reçoit pas de fonds remboursables du public et ne prête qu'à titre accessoire.</p></li>
+<li><p>Les fonds des utilisateurs sont protégés par cantonnement ou garantie — ce n'est pas la garantie des dépôts.</p></li>
+<li><p>L'agent de services de paiement fournit le service au nom de l'établissement ; l'IOBSP le présente. Deux statuts distincts.</p></li>
+<li><p>La monnaie électronique : valeur stockée, créance sur l'émetteur, émise contre remise de fonds, acceptée par un tiers.</p></li>
+<li><p>Elle est émise à la valeur nominale et remboursable à tout moment à la valeur nominale.</p></li>
+<li><p>Deux exemptions d'interprétation stricte : le réseau limité et l'appareil de télécommunication.</p></li>
+<li><p>« Sur qui ai-je une créance ? » — sur un émetteur privé agréé : monnaie électronique. Sur la banque centrale : monnaie publique. Sur personne : crypto-actif.</p></li>
+</ol>
+<div class="enc"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p>1. L'établissement de paiement ne peut pas recevoir de fonds remboursables du public.</p><p>2. Le crédit octroyé par un établissement de paiement est accessoire, court, et ne peut pas être financé par les fonds des utilisateurs.</p><p>3. Agent de services de paiement et IOBSP : deux statuts différents : l'IOBSP est immatriculé à l'ORIAS, l'agent est enregistré par l'ACPR (REGAFI).</p><p>4. La monnaie électronique est remboursable à tout moment à la valeur nominale.</p><p>5. Monnaie électronique ≠ cryptomonnaie : la première est une créance sur un émetteur agréé.</p></div>
+<div class="enc ok"><span class="t">Et maintenant</span><p>Faites l&#x27;exercice d&#x27;entraînement du module : il porte sur les mêmes notions. Passez ensuite au QCM du module.</p></div>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
